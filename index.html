@@ -54,6 +54,7 @@
   </div>
 
   <h2 id="tasks">Задания ЕГЭ</h2>
+  <div class="tasks-row">
   <ul class="grid" id="tasks">
 
     <li data-search="1 анализ информационных моделей граф таблица смежности схема">
@@ -274,6 +275,15 @@
 
   </ul>
 
+  <aside class="photos" aria-label="Фотографии">
+    <img src="assets/img/photo-1.jpg" alt="" loading="lazy">
+    <img src="assets/img/photo-2.jpg" alt="" loading="lazy">
+    <img src="assets/img/photo-3.jpg" alt="" loading="lazy">
+    <img src="assets/img/photo-4.jpg" alt="" loading="lazy">
+    <img src="assets/img/photo-5.jpg" alt="" loading="lazy">
+  </aside>
+  </div>
+
   <h2 id="about">Как устроены файлы</h2>
   <p>Сайт статический: никакой сборки и сервера, всё открывается двойным щелчком по
     <code>index.html</code>. Структура простая и рассчитана на ручное редактирование:</p>
@@ -283,7 +293,8 @@
 │   └── task-01.html    одна страница на одно задание, номер = номер темы
 └── assets/
     ├── style.css       оформление (светлая тема, печать)
-    └── script.js       фильтр, подсветка кода, скрытие решений</code></pre>
+    ├── script.js       фильтр, подсветка кода, скрытие решений
+    └── img/            фотографии для главной страницы</code></pre>
   <p>Имя файла всегда совпадает с номером задания: страница темы №11 лежит в
     <code>tasks/task-11.html</code>. Чтобы добавить задание, скопируй любую готовую страницу,
     переименуй под нужный номер, поменяй текст и код, а затем замени заглушку в списке на ссылку.</p>

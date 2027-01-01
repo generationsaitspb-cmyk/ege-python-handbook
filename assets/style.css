@@ -214,6 +214,32 @@ a { color: var(--accent); }
   box-shadow: none;
 }
 
+/* ---------- колонка фото на главной ---------- */
+
+.tasks-row {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.tasks-row .grid { flex: 1 1 0; min-width: 0; }
+
+.photos {
+  flex: 0 0 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
 /* ---------- страница задания ---------- */
 
 .crumb {
@@ -395,6 +421,16 @@ code {
   padding-top: 18px;
 }
 
+@media (max-width: 900px) {
+  .tasks-row { flex-direction: column; }
+  .photos {
+    flex: none;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+
 @media (max-width: 560px) {
   body { font-size: 17px; }
   h1 { font-size: 29px; }
@@ -404,7 +440,7 @@ code {
 
 @media print {
   body { background: #fff; font-size: 12pt; }
-  .site-head, .controls, .pager, .toggle, .crumb { display: none; }
+  .site-head, .controls, .pager, .toggle, .crumb, .photos { display: none; }
   .solution { display: block !important; margin-top: 10px; }
   .card, .problem, .facts, pre.code { box-shadow: none; break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
