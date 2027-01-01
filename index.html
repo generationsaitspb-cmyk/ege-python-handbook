@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пособие по информатике для подготовки к ЕГЭ на Python</title>
+<meta name="description" content="Школьный проект: сайт-пособие по подготовке к ЕГЭ по информатике — 27 тем банка заданий с разборами и решением на Python.">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/script.js" defer></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <span class="brand">Пособие ЕГЭ · Информатика · Python</span>
+    <nav>
+      <a href="#how">Как пользоваться</a>
+      <a href="#tasks">Задания</a>
+      <a href="#about">О файлах</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="title-block">
+    <h1>Пособие по ЕГЭ по информатике<br>с решением заданий на Python</h1>
+    <p class="subtitle">Каждое задание — тема, короткая теория, типичная задача и готовый код на Python,
+      который проверяет ответ, посчитанный вручную.</p>
+  </div>
+
+  <div class="warn">
+    <strong>Нумерация и что нужно сверить.</strong> Номера и названия заданий взяты из каталога банка
+    заданий ФИПИ (inf-ege.sdamgia.ru) — это 27 тем, так называемая старая нумерация КИМ; в действующем
+    КИМ 2026 заданий 25 и темы распределены иначе. Держимся нумерации банка, потому что по нему
+    разбираются варианты. Первичные баллы намеренно не указаны — возьми их из официальной спецификации.
+    Задания №2 и №5 приведены дословно из банка заданий; остальные формулировки авторские,
+    адаптированные под тип задачи, а не дословные из КИМ.
+  </div>
+
+  <h2 id="how">Как пользоваться пособием</h2>
+  <ol class="tight">
+    <li>Открой свою тему в списке ниже — каждая карточка ведёт на отдельную страницу задания.</li>
+    <li>Прочитай краткую теорию: только то, что реально нужно для этого номера.</li>
+    <li>Реши «типичное задание» сам, на бумаге, и запиши ответ.</li>
+    <li>Только после этого нажимай <strong>«Показать решение»</strong> и сравни свой ответ с результатом скрипта.</li>
+    <li>Код можно запускать у себя: он не требует библиотек, достаточно Python 3.8 и выше.</li>
+  </ol>
+
+  <div class="controls">
+    <label for="filter" class="tag">Фильтр</label>
+    <input id="filter" type="search" placeholder="тема или номер задания, например: логика, базы данных, 14">
+    <span class="count" id="count"></span>
+  </div>
+
+  <h2 id="tasks">Задания ЕГЭ</h2>
+  <ul class="grid" id="tasks">
+
+    <li data-search="1 анализ информационных моделей граф таблица смежности схема">
+      <a class="card" href="tasks/task-01.html">
+        <span class="num">Задание 1</span>
+        <span class="name">Анализ информационных моделей</span>
+        <span class="meta"><span class="tag">модели</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="2 построение таблиц истинности логических выражений импликация эквивалентность">
+      <a class="card" href="tasks/task-02.html">
+        <span class="num">Задание 2</span>
+        <span class="name">Построение таблиц истинности логических выражений</span>
+        <span class="meta"><span class="tag">логика</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="3 поиск информации в реляционных базах данных фильтр записи sql">
+      <a class="card" href="tasks/task-03.html">
+        <span class="num">Задание 3</span>
+        <span class="name">Поиск информации в реляционных базах данных</span>
+        <span class="meta"><span class="tag">базы данных</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="4 кодирование и декодирование информации неравномерный код условие фано">
+      <a class="card" href="tasks/task-04.html">
+        <span class="num">Задание 4</span>
+        <span class="name">Кодирование и декодирование информации</span>
+        <span class="meta"><span class="tag">кодирование</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="5 анализ и построение алгоритмов для исполнителей система команд троичная">
+      <a class="card" href="tasks/task-05.html">
+        <span class="num">Задание 5</span>
+        <span class="name">Анализ и построение алгоритмов для исполнителей</span>
+        <span class="meta"><span class="tag">алгоритмы</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="6 определение результатов работы простейших алгоритмов ветвление">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 6</span>
+        <span class="name">Определение результатов работы простейших алгоритмов</span>
+        <span class="meta"><span class="tag">алгоритмы</span> <span class="tag todo">в работе</span></span>
+      </a>
+    </li>
+
+    <li data-search="7 кодирование декодирование передача информации скорость объём канала">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 7</span>
+        <span class="name">Кодирование и декодирование информации. Передача информации</span>
+        <span class="meta"><span class="tag">кодирование</span> <span class="tag todo">в работе</span></span>
+      </a>
+    </li>
+
+    <li data-search="8 перебор слов системы счисления количество слов">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 8</span>
+        <span class="name">Перебор слов и системы счисления</span>
+        <span class="meta"><span class="tag">перебор</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="9 работа с таблицами электронные таблицы формулы диаграммы">
+      <a class="card" href="tasks/task-09.html">
+        <span class="num">Задание 9</span>
+        <span class="name">Работа с таблицами</span>
+        <span class="meta"><span class="tag">таблицы</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="10 поиск символов в текстовом редакторе количество вхождений подстроки">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 10</span>
+        <span class="name">Поиск символов в текстовом редакторе</span>
+        <span class="meta"><span class="tag">текст</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="11 вычисление количества информации объём сообщения алфавит биты байты">
+      <a class="card" href="tasks/task-11.html">
+        <span class="num">Задание 11</span>
+        <span class="name">Вычисление количества информации</span>
+        <span class="meta"><span class="tag">кодирование</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="12 выполнение алгоритмов для исполнителей счётчик результат">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 12</span>
+        <span class="name">Выполнение алгоритмов для исполнителей</span>
+        <span class="meta"><span class="tag">алгоритмы</span> <span class="tag todo">в работе</span></span>
+      </a>
+    </li>
+
+    <li data-search="13 организация компьютерных сетей адресация ip маска адрес сети">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 13</span>
+        <span class="name">Организация компьютерных сетей. Адресация</span>
+        <span class="meta"><span class="tag">сети</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="14 кодирование чисел системы счисления перевод основания">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 14</span>
+        <span class="name">Кодирование чисел. Системы счисления</span>
+        <span class="meta"><span class="tag">системы счисления</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="15 преобразование логических выражений упрощение импликация отрицание">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 15</span>
+        <span class="name">Преобразование логических выражений</span>
+        <span class="meta"><span class="tag">логика</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="16 рекурсивные алгоритмы количество вызовов рекурсия">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 16</span>
+        <span class="name">Рекурсивные алгоритмы</span>
+        <span class="meta"><span class="tag">алгоритмы</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="17 обработка числовой последовательности цикл минимум максимум">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 17</span>
+        <span class="name">Обработка числовой последовательности</span>
+        <span class="meta"><span class="tag">алгоритмы</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="18 робот сборщик монет">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 18</span>
+        <span class="name">Робот-сборщик монет</span>
+        <span class="meta"><span class="tag">игра</span> <span class="tag todo">в работе</span> <span class="tag check">сверить формулировку</span></span>
+      </a>
+    </li>
+
+    <li data-search="19 выигрышная стратегия задание 1 игра камни две кучи">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 19</span>
+        <span class="name">Выигрышная стратегия. Задание 1</span>
+        <span class="meta"><span class="tag">игра</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="20 выигрышная стратегия задание 2 игра камни две кучи">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 20</span>
+        <span class="name">Выигрышная стратегия. Задание 2</span>
+        <span class="meta"><span class="tag">игра</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="21 выигрышная стратегия задание 3 дерево игры">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 21</span>
+        <span class="name">Выигрышная стратегия. Задание 3</span>
+        <span class="meta"><span class="tag">игра</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="22 многопроцессорные системы время обработки параллельно">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 22</span>
+        <span class="name">Многопроцессорные системы</span>
+        <span class="meta"><span class="tag">системы</span> <span class="tag todo">в работе</span></span>
+      </a>
+    </li>
+
+    <li data-search="23 оператор присваивания и ветвления перебор вариантов построение дерева">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 23</span>
+        <span class="name">Оператор присваивания и ветвления. Перебор вариантов, построение дерева</span>
+        <span class="meta"><span class="tag">алгоритмы</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="24 обработка символьных строк текст подстрока">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 24</span>
+        <span class="name">Обработка символьных строк</span>
+        <span class="meta"><span class="tag">текст</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="25 обработка целочисленной информации делители пары чисел">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 25</span>
+        <span class="name">Обработка целочисленной информации</span>
+        <span class="meta"><span class="tag">целые числа</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="26 обработка целочисленной информации второй тип">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 26</span>
+        <span class="name">Обработка целочисленной информации</span>
+        <span class="meta"><span class="tag">целые числа</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+    <li data-search="27 программирование написание программы последовательность">
+      <a class="card" href="#" aria-disabled="true">
+        <span class="num">Задание 27</span>
+        <span class="name">Программирование</span>
+        <span class="meta"><span class="tag">программирование</span> <span class="tag todo">в работе</span> <span class="tag py">Python</span></span>
+      </a>
+    </li>
+
+  </ul>
+
+  <h2 id="about">Как устроены файлы</h2>
+  <p>Сайт статический: никакой сборки и сервера, всё открывается двойным щелчком по
+    <code>index.html</code>. Структура простая и рассчитана на ручное редактирование:</p>
+  <pre class="code"><code>сайт пособие/
+├── index.html          эта страница — список заданий и фильтр
+├── tasks/
+│   └── task-01.html    одна страница на одно задание, номер = номер темы
+└── assets/
+    ├── style.css       оформление (светлая тема, печать)
+    └── script.js       фильтр, подсветка кода, скрытие решений</code></pre>
+  <p>Имя файла всегда совпадает с номером задания: страница темы №11 лежит в
+    <code>tasks/task-11.html</code>. Чтобы добавить задание, скопируй любую готовую страницу,
+    переименуй под нужный номер, поменяй текст и код, а затем замени заглушку в списке на ссылку.</p>
+
+  <footer class="site-foot">
+    Школьный проект. Нумерация и названия тем — по каталогу банка заданий ЕГЭ по информатике.
+    Условия №2 и №5 взяты из банка заданий дословно, остальные сформулированы для этого пособия;
+    решения на Python написаны для пособия.
+  </footer>
+
+</main>
+</body>
+</html>

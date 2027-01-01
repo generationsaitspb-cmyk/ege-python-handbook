@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 9. Работа с таблицами: формулы и диаграммы — пособие ЕГЭ, Python</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/script.js" defer></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <span class="brand">Пособие ЕГЭ · Информатика · Python</span>
+    <nav><a href="../index.html">Все задания</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="crumb"><a href="../index.html">Задания</a> / Задание 9</p>
+
+  <div class="task-title">
+    <h1>Задание 9. Работа с таблицами: формулы и диаграммы</h1>
+    <p class="subtitle">Как на самом деле ведёт себя формула, когда её копируют вниз на десять строк.</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Что проверяют</dt><dd>понимание относительных ссылок и соответствия таблицы диаграмме</dd></div>
+    <div><dt>Формат ответа</dt><dd>число или имя строки/столбца</dd></div>
+    <div><dt>Где помогает Python</dt><dd>тот же пересчёт формул без риска потерять сдвиг ссылки</dd></div>
+    <div><dt>Сложность</dt><dd>низкая при аккуратном счёте, средняя на диаграммах</dd></div>
+  </dl>
+
+  <h2>Краткая теория</h2>
+  <ul class="tight">
+    <li>Относительная ссылка (<code>A2</code>) при копировании сдвигается вместе с формулой на те же строки
+      и столбцы. В ячейке <code>D5</code> формула <code>=A2+C2</code> превратится в <code>=A5+C5</code>.</li>
+    <li>Абсолютная ссылка (<code>$A$2</code>) при копировании не меняется. Знак доллара фиксирует и столбец,
+      и строку; <code>A$2</code> фиксирует только строку.</li>
+    <li>Значение ячейки считается по значениям тех ячеек, на которые она ссылается, — поэтому «цепочка»
+      <code>B → C → D</code> считается последовательно, даже если в D ссылка стоит на C.</li>
+    <li>По диаграмме сначала восстанови числа из ячеек, потом сравни соотношения высот столбцов.
+      Гадать «на глаз» по картинке бессмысленно.</li>
+    <li>Функции, которые встречаются чаще всего: <code>СУММ</code>, <code>СРЗНАЧ</code>, <code>МАКС</code>,
+      <code>МИН</code>, <code>СЧЁТ</code>, <code>СЧЁТЕСЛИ</code>.</li>
+  </ul>
+
+  <h2>Типичное задание</h2>
+  <div class="problem">
+    <p>В электронной таблице в ячейки A2:A5 записаны числа. Формулы из строки 2 скопировали вниз
+      в диапазон B3:D5:</p>
+    <div class="scroll">
+    <table class="data">
+      <thead><tr><th>Строка</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        <tr><td>2</td><td>3</td><td><code>=A2*2</code></td><td><code>=B2-1</code></td><td><code>=A2+C2</code></td></tr>
+        <tr><td>3</td><td>5</td><td>↓</td><td>↓</td><td>↓</td></tr>
+        <tr><td>4</td><td>2</td><td>↓</td><td>↓</td><td>↓</td></tr>
+        <tr><td>5</td><td>8</td><td>↓</td><td>↓</td><td>↓</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><strong>Чему равно значение ячейки, в которую записали формулу <code>=СУММ(D2:D5)</code>?</strong></p>
+  </div>
+
+  <div class="solution-box">
+    <button class="toggle" type="button" data-target="sol-9" aria-expanded="false">Показать решение</button>
+
+    <div class="solution" id="sol-9" hidden>
+      <h3>Решение руками</h3>
+      <p>После копирования в каждой строке <code>n</code> действуют формулы
+        <code>B = A·2</code>, <code>C = B − 1</code>, <code>D = A + C</code>. Считаем по строкам:</p>
+      <div class="scroll">
+      <table class="data">
+        <thead><tr><th>Строка</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>3</td><td>6</td><td>5</td><td>8</td></tr>
+          <tr><td>3</td><td>5</td><td>10</td><td>9</td><td>14</td></tr>
+          <tr><td>4</td><td>2</td><td>4</td><td>3</td><td>5</td></tr>
+          <tr><td>5</td><td>8</td><td>16</td><td>15</td><td>23</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p><code>8 + 14 + 5 + 23 = 50</code>.</p>
+
+      <h3>Пересчёт на Python</h3>
+      <pre class="code"><code class="lang-python">A = [3, 5, 2, 8]          # значения A2:A5
+rows = []
+
+for a in A:
+    b = a * 2             # B = A2*2
+    c = b - 1             # C = B2-1  (обрати внимание: не A-1)
+    d = a + c             # D = A2+C2
+    rows.append((a, b, c, d))
+
+for r in rows:
+    print(r)
+
+print("СУММ(D2:D5) =", sum(r[3] for r in rows))
+print("МАКС(C2:C5) =", max(r[2] for r in rows))
+print("СЧЁТЕСЛИ(D2:D5; &gt;10) =", sum(1 for r in rows if r[3] &gt; 10))</code></pre>
+
+      <p style="font-family: var(--sans); font-size: 15px; color: var(--muted);">Вывод программы:</p>
+      <pre class="code"><code>(3, 6, 5, 8)
+(5, 10, 9, 14)
+(2, 4, 3, 5)
+(8, 16, 15, 23)
+СУММ(D2:D5) = 50
+МАКС(C2:C5) = 15
+СЧЁТЕСЛИ(D2:D5; &gt;10) = 2</code></pre>
+
+      <ul class="explain">
+        <li>Каждая строка таблицы — кортеж <code>(a, b, c, d)</code>, то есть строка «листа». Формулы
+          переписаны один в один, порядок вычислений соблюдён: <code>d</code> считается после <code>c</code>.</li>
+        <li>Столбцы доступны по индексу: <code>r[2]</code> — это C, <code>r[3]</code> — D (нумерация с нуля).</li>
+        <li><code>sum(r[3] for r in rows)</code> — это <code>СУММ(D2:D5)</code>;
+          <code>sum(1 for ... if ...)</code> — это <code>СЧЁТЕСЛИ</code> по условию.</li>
+        <li>Такой скриптом удобно и «подбирать ответ»: меняешь одно число в столбце A — и через секунду
+          видишь новые значения D и сумму.</li>
+      </ul>
+
+      <div class="answer">Ответ: <strong>50</strong></div>
+
+      <div class="warn">
+        <strong>Ловушка.</strong> В столбце C формула ссылается на B, а не на A: перепутав, получаешь
+        <code>C = A − 1</code> и всю «правильную на вид» таблицу с другими числами. Второй момент:
+        в реальном КИМ формула может быть скопирована только в часть столбца (например, не во все строки),
+        тогда пропущенные ячейки пусты и в сумме дают 0 — читай диапазон копирования до конца.
+      </div>
+    </div>
+  </div>
+
+  <h2>Три упражнения для самопроверки</h2>
+  <ol class="tight">
+    <li>В ячейку записали <code>=СРЗНАЧ(C2:C5)</code>. Чему равно значение?</li>
+    <li>Формулу <code>=A2+$B$2</code> скопировали из B3 в B4. Как она будет выглядеть в B4?</li>
+    <li>Как изменится ответ задачи, если в A4 записать 6 вместо 2?</li>
+  </ol>
+  <p class="subtitle" style="font-size:15px">Ответы для проверки: 1) 8 — (5 + 9 + 3 + 15) / 4 = 32 / 4;
+    2) <code>=A3+$B$2</code> — относительная A2 сдвинулась на строку, абсолютная $B$2 осталась;
+    3) станет <strong>62</strong> — строка 4 даст D = 6 + 11 = 17, а сумма 8 + 14 + 17 + 23 = 62.</p>
+
+  <nav class="pager">
+    <a href="task-05.html">← Задание 5. Алгоритмы для исполнителей</a>
+    <span class="spacer"></span>
+    <a href="task-11.html">Задание 11. Вычисление количества информации →</a>
+  </nav>
+
+</main>
+</body>
+</html>

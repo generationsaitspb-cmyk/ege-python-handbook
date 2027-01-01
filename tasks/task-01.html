@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Задание 1. Анализ информационных моделей — пособие ЕГЭ, Python</title>
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/script.js" defer></script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <span class="brand">Пособие ЕГЭ · Информатика · Python</span>
+    <nav><a href="../index.html">Все задания</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <p class="crumb"><a href="../index.html">Задания</a> / Задание 1</p>
+
+  <div class="task-title">
+    <h1>Задание 1. Анализ информационных моделей</h1>
+    <p class="subtitle">Один и тот же объект описан двумя моделями — схемой и таблицей. Нужно понять,
+      какая строка таблицы какой вершине схемы соответствует.</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Что проверяют</dt><dd>умение сопоставлять граф и таблицу смежности</dd></div>
+    <div><dt>Формат ответа</dt><dd>номера без разделителей, обычно в порядке возрастания</dd></div>
+    <div><dt>Где помогает Python</dt><dd>перебор всех перестановок и проверка соответствия</dd></div>
+    <div><dt>Сложность</dt><dd>низкая, если действовать по шагам</dd></div>
+  </dl>
+
+  <h2>Краткая теория</h2>
+  <ul class="tight">
+    <li>Схема дорог — это <strong>граф</strong>: вершины (населённые пункты) и рёбра (дороги).
+      Таблица со звёздочками — <strong>таблица смежности</strong> того же графа: звёздочка на пересечении
+      строки <em>i</em> и столбца <em>j</em> значит, что дорога между <em>i</em> и <em>j</em> есть.</li>
+    <li>Количество звёздочек в строке = <strong>степень вершины</strong> = число дорог из пункта.
+      Это первое, что сравнивают: пункт с 4 дорогами не может соответствовать пункту с 1 дорогой.</li>
+    <li>Таблица всегда симметрична относительно диагонали, а диагональные ячейки закрашены — дорог
+      «из пункта в себя» не бывает.</li>
+    <li>Если у двух вершин одинаковая степень, одними степенями не обойтись — смотрят, с кем именно
+      они соединены. В этом случае остаётся перебор: для 5 пунктов это всего 5! = 120 вариантов.</li>
+    <li>Нумерация в таблице и буквы на схеме не связаны — их придумали независимо. Именно это и ищут.</li>
+  </ul>
+
+  <h2>Типичное задание</h2>
+  <div class="problem">
+    <p>Слева — таблица со сведениями о дорогах между пятью населёнными пунктами (звёздочка — дорога есть),
+      справа — та же сеть в виде схемы, но пункты обозначены буквами.</p>
+
+    <div class="scroll">
+    <table class="data">
+      <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+      <tbody>
+        <tr><th>1</th><td>—</td><td>*</td><td></td><td></td><td></td></tr>
+        <tr><th>2</th><td>*</td><td>—</td><td>*</td><td>*</td><td>*</td></tr>
+        <tr><th>3</th><td></td><td>*</td><td>—</td><td>*</td><td></td></tr>
+        <tr><th>4</th><td></td><td>*</td><td>*</td><td>—</td><td>*</td></tr>
+        <tr><th>5</th><td></td><td>*</td><td></td><td>*</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <div style="background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin: 16px 0; max-width: 380px;">
+      <svg viewBox="0 0 320 240" width="100%" role="img" aria-label="Схема дорог из пяти пунктов">
+        <g stroke="#1f5f8b" stroke-width="2" fill="none">
+          <line x1="160" y1="40" x2="90"  y2="110"></line>
+          <line x1="160" y1="40" x2="240" y2="110"></line>
+          <line x1="160" y1="40" x2="60"  y2="190"></line>
+          <line x1="160" y1="40" x2="200" y2="190"></line>
+          <line x1="60"  y1="190" x2="240" y2="110"></line>
+          <line x1="240" y1="110" x2="90"  y2="110"></line>
+        </g>
+        <g fill="#1f5f8b">
+          <circle cx="160" cy="40"  r="6"></circle>
+          <circle cx="90"  cy="110" r="6"></circle>
+          <circle cx="240" cy="110" r="6"></circle>
+          <circle cx="60"  cy="190" r="6"></circle>
+          <circle cx="200" cy="190" r="6"></circle>
+        </g>
+        <g font-family="Georgia, serif" font-size="19" fill="#1d1d1b">
+          <text x="160" y="26"  text-anchor="middle">А</text>
+          <text x="72"  y="106" text-anchor="middle">Д</text>
+          <text x="258" y="106" text-anchor="middle">Г</text>
+          <text x="42"  y="196" text-anchor="middle">Б</text>
+          <text x="218" y="196" text-anchor="middle">В</text>
+        </g>
+      </svg>
+      <p style="font-family: var(--sans); font-size: 13.5px; color: var(--muted); margin: 4px 0 6px;">
+        Дороги на схеме: А–Д, А–Г, А–Б, А–В, Б–Г, Г–Д.</p>
+    </div>
+
+    <p><strong>Определите номера населённых пунктов, которые на схеме обозначены буквами А и В.</strong>
+      В ответе запишите два числа без разделителей в порядке возрастания.</p>
+  </div>
+
+  <div class="solution-box">
+    <button class="toggle" type="button" data-target="sol-1" aria-expanded="false">Показать решение</button>
+
+    <div class="solution" id="sol-1" hidden>
+      <h3>Решение руками</h3>
+      <ol class="tight">
+        <li>Считаем степени по таблице: пункт 1 — 1 дорога, 2 — 4, 3 — 2, 4 — 3, 5 — 2.</li>
+        <li>По схеме: А — 4, Б — 2, В — 1, Г — 3, Д — 2.</li>
+        <li>Сопоставляем единственные в своём роде: А (4 дороги) ↔ 2; В (1 дорога) ↔ 1; Г (3 дороги) ↔ 4.</li>
+        <li>Остаются Б и Д против номеров 3 и 5 — тут степени не решают, но на ответ не влияют:
+          спрашивают про А и В.</li>
+        <li>Ответ: номера 2 и 1 → в порядке возрастания <strong>12</strong>.</li>
+      </ol>
+
+      <h3>Проверка перебором на Python</h3>
+      <pre class="code"><code class="lang-python">from itertools import permutations
+
+# таблица смежности из условия: номер -> список соединённых с ним номеров
+table = {1: [2], 2: [1, 3, 4, 5], 3: [2, 4], 4: [2, 3, 5], 5: [2, 4]}
+
+# схема дорог: буква -> список соединённых с ней букв
+scheme = {"А": ["Б", "В", "Г", "Д"], "Б": ["А", "Г"], "В": ["А"],
+          "Г": ["А", "Б", "Д"], "Д": ["А", "Г"]}
+
+letters = sorted(scheme)
+numbers = sorted(table)
+matches = []
+
+for p in permutations(numbers):
+    m = dict(zip(letters, p))
+    ok = True
+    for letter, neighbours in scheme.items():
+        got = sorted(m[x] for x in neighbours)
+        if got != sorted(table[m[letter]]):
+            ok = False
+            break
+    if ok:
+        matches.append(m)
+
+print("подходящих соответствий:", len(matches))
+for letter in letters:
+    print(letter, sorted({m[letter] for m in matches}))</code></pre>
+
+      <p style="font-family: var(--sans); font-size: 15px; color: var(--muted);">Вывод программы:</p>
+      <pre class="code"><code>подходящих соответствий: 2
+А [2]
+Б [3, 5]
+В [1]
+Г [4]
+Д [3, 5]</code></pre>
+
+      <ul class="explain">
+        <li><code>permutations(numbers)</code> перебирает все способы расставить пять номеров по пяти буквам —
+          это 120 вариантов, машина просматривает их мгновенно.</li>
+        <li><code>m</code> — текущая гипотеза «буква → номер». <code>dict(zip(letters, p))</code> собирает её
+          из перестановки.</li>
+        <li>Проверка <code>sorted(m[x] for x in neighbours) != sorted(table[m[letter]])</code> сравнивает
+          <strong>списки соседей</strong>, а не только их количество: так отпадают варианты, где степени
+          совпадают, а соединения нет.</li>
+        <li>Финальный цикл печатает, какие номера вообще возможны для каждой буквы. Видно, что А, В и Г
+          определены однозначно, а Б и Д — с точностью до перестановки. Если бы спрашивали про Б, задача
+          не имела бы единственного ответа.</li>
+      </ul>
+
+      <div class="answer">Ответ: <strong>12</strong></div>
+
+      <div class="warn">
+        <strong>Ловушка.</strong> Степени вершин — быстрый, но не полный способ: как видно из вывода
+        программы, Б и Д получают одни и те же номера 3 и 5. Поэтому всегда сверяйте хотя бы одного соседа.
+        Вторая ошибка — читать таблицу как «номер строки = номер столбца»: таблица задаёт только связи,
+        буквы в ней не подписаны.
+      </div>
+    </div>
+  </div>
+
+  <h2>Упражнения для самопроверки</h2>
+  <ol class="tight">
+    <li>Сколько дорог на схеме и сколько звёздочек в таблице? Почему числа разные?</li>
+    <li>Какой номер в таблице соответствует букве Г?</li>
+    <li>Можно ли в этой задаче спросить про букву Б? Объясните по выводу программы.</li>
+  </ol>
+  <p class="subtitle" style="font-size:15px">Ответы для проверки: 1) 6 дорог и 12 звёздочек — каждая дорога
+    отмечена дважды, в строке и в столбце; 2) номер <strong>4</strong>;
+    3) нет: программе неважно, какой из номеров 3 или 5 соответствует Б, однозначного ответа нет.</p>
+
+  <nav class="pager">
+    <a href="../index.html">← Все задания</a>
+    <span class="spacer"></span>
+    <a href="task-02.html">Задание 2. Таблицы истинности →</a>
+  </nav>
+
+</main>
+</body>
+</html>
